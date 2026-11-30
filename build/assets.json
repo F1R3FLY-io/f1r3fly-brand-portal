@@ -1,5 +1,5 @@
 {
- "last_update": "November 18, 2026",
+ "last_update": "November 30, 2026",
  "brands": {
   "ff.io": {
    "title": "F1R3FLY.IO",
@@ -9,7 +9,7 @@
    "folder": "logos/ff.io",
    "source_folder": "F1R3FLY-IO-Brand-Assets",
    "card_img": "ff.io-logo-wide-color-transp-dark.svg",
-   "card_desc": "The developer platform: the firefly bug and wordmark. Wide and stacked, with and without the circle, for dark and light backgrounds. 15 variants.",
+   "card_desc": "The developer platform: the firefly bug and wordmark. Wide and stacked, with and without the circle, for dark and light backgrounds, plus the Built on F1R3FLY.IO badge. 21 variants.",
    "intro": "The developer platform. Each file downloads as PDF, JPG, SVG, PNG, or all four zipped.",
    "sections": [
     {
@@ -151,6 +151,45 @@
        "old": "social-media/f1r3fly-io-avatar-bug-square-black",
        "name": "Square: bug on black",
        "bg": "dark"
+      }
+     ]
+    },
+    {
+     "title": "Built on F1R3FLY.IO badge",
+     "hint": "For partners and projects that run on F1R3FLY.IO. Footers, READMEs, launch posts and about pages.",
+     "anchor": "built-on",
+     "assets": [
+      {
+       "new": "ff.io-badge-built-on-color-transp-dark",
+       "old": null,
+       "src_svg": "NEW/ff.io-badge-built-on-color-transp-dark.svg",
+       "name": "Built on badge, for dark backgrounds",
+       "bg": "dark",
+       "note": "New, 2026-11-30"
+      },
+      {
+       "new": "ff.io-badge-built-on-color-onblack",
+       "old": null,
+       "src_svg": "NEW/ff.io-badge-built-on-color-onblack.svg",
+       "name": "Built on badge, on a black panel",
+       "bg": "dark",
+       "note": "Panel = badge + clear space from the brand book"
+      },
+      {
+       "new": "ff.io-badge-built-on-color-transp-light",
+       "old": null,
+       "src_svg": "NEW/ff.io-badge-built-on-color-transp-light.svg",
+       "name": "Built on badge, for light backgrounds",
+       "bg": "light",
+       "note": "New, 2026-11-30"
+      },
+      {
+       "new": "ff.io-badge-built-on-color-onwhite",
+       "old": null,
+       "src_svg": "NEW/ff.io-badge-built-on-color-onwhite.svg",
+       "name": "Built on badge, on a white panel",
+       "bg": "light",
+       "note": "Panel = badge + clear space from the brand book"
       }
      ]
     }

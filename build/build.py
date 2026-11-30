@@ -210,6 +210,9 @@ function pick(){var cur=secs[0];secs.forEach(function(x){if(x.getBoundingClientR
 window.addEventListener('scroll',pick,{passive:true});window.addEventListener('load',pick);pick()})();
 </script>"""
 
+def sec_id(s_):
+    return f' id="{s_["anchor"]}"' if s_.get('anchor') else ''
+
 def assets_page(dims, post_cards):
     """One continuous page: every brand, then the post templates. Lives at logos/index.html."""
     root = '../'
@@ -222,7 +225,7 @@ def assets_page(dims, post_cards):
         rel = os.path.relpath(brand['folder'], 'logos') + '/'
         out.append(f'<div class="brand-block" id="{ANCHOR[key]}" data-spy="{key}" data-title="{html.escape(brand["title"])}"><h2 class="brand-title">{html.escape(brand["title"])}</h2><p class="brand-intro">{html.escape(brand["intro"])}</p>')
         for s_ in brand['sections']:
-            out.append(f'<section><div class="section-head"><h2>{html.escape(s_["title"])}</h2><span class="hint">{html.escape(s_["hint"])}</span></div><div class="grid">')
+            out.append(f'<section{sec_id(s_)}><div class="section-head"><h2>{html.escape(s_["title"])}</h2><span class="hint">{html.escape(s_["hint"])}</span></div><div class="grid">')
             out += [dl_card(rel + a['new'], a['name'], a['bg'], dims[a['new']], note=a.get('note'), imgcls='round' if a.get('shape') == 'round' else '') for a in s_['assets']]
             out.append('</div></section>')
         out.append('</div>')
