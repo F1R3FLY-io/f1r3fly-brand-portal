@@ -169,7 +169,7 @@ def side_nav(root, current=''):
         return f'<a class="{cls.strip()}"{key_attr} href="{root}{href}">{label}</a>'
     return ('<nav class="side" aria-label="Sections">'
             + a('index.html#books', 'Brand Books', False, 'books') + '<div class="gap"></div>'
-            + a('index.html#logos', 'Primary Logos', False, 'logos') + a('logos/index.html#ff-io', 'F1R3FLY.IO', True, 'ff.io') + a('logos/index.html#ff-indust', 'F1R3FLY INDUSTRIES', True, 'ff.indust') + a('logos/index.html#flang', 'F1R3L@NG', True, 'flang') + '<div class="gap"></div>'
+            + a('index.html#logos', 'Primary Logos', False, 'logos') + a('logos/index.html#ff-io', 'F1R3FLY.IO', True, 'ff.io') + a('logos/index.html#built-on', 'Built on F1R3FLY.IO badge', True, 'built-on') + a('logos/index.html#ff-indust', 'F1R3FLY INDUSTRIES', True, 'ff.indust') + a('logos/index.html#flang', 'F1R3L@NG', True, 'flang') + '<div class="gap"></div>'
             + a('index.html#products', 'Product Logos', False, 'products') + a('logos/index.html#ign', 'ign1t10n', True, 'ign') + a('logos/index.html#starf1r3', 'Starf1r3', True, 'starf1r3') + '<span class="sub soon">More coming</span><div class="gap"></div>'
             + a('index.html#system', 'Color, Fonts and Layout', False, 'system') + '<div class="gap"></div>'
             + a('index.html#social', 'Social Media Assets', False, 'social') + a('logos/index.html#posts', 'Post templates', True, 'posts') + '</nav>')
@@ -211,7 +211,9 @@ window.addEventListener('scroll',pick,{passive:true});window.addEventListener('l
 </script>"""
 
 def sec_id(s_):
-    return f' id="{s_["anchor"]}"' if s_.get('anchor') else ''
+    # an anchored section also feeds the scroll spy and the breadcrumb
+    if not s_.get('anchor'): return ''
+    return f' id="{s_["anchor"]}" data-spy="{s_["anchor"]}" data-title="{html.escape(s_["title"])}"'
 
 def assets_page(dims, post_cards):
     """One continuous page: every brand, then the post templates. Lives at logos/index.html."""
